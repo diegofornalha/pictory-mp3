@@ -55,7 +55,8 @@ Todos os scripts estão em `~/.claude/skills/pictory-mp3/scripts/`.
    - `PENDENTE`: ainda gerando; espere mais 10 s e rode de novo. **Não gere de novo**, senão gasta em dobro.
    - `DIALOGO …`: o Pictory abriu um aviso (falta de créditos, erro). Leia, pare e avise.
 5. `sh baixar.sh NNN_K URL`: salva em recebidos/ e mostra o ritmo. O normal do Gustavo é 12 a 18 car/s; acima disso a
-   narração provavelmente cortou, então refaça a parte. Lista de nomes e reticências deixam o ritmo mais lento.
+   narração provavelmente cortou, então refaça a parte. Lista de nomes e reticências deixam o ritmo mais lento. Na
+   dúvida, `sh ouvir.sh NNN_K` mostra o que foi narrado.
 6. Antes de cada parte, compare os créditos (`cred … -> B`) com o custo da próxima. Se não der, pare.
 
 Para refazer uma parte cuja voz saiu ruim com o texto certo: clique em "Regenerate voiceover" no cartão da voz
@@ -69,9 +70,10 @@ curto à pessoa a cada história ou duas.
 `sh montar.sh NNN` junta as partes com 0,45 s entre elas, iguala o volume em −16 LUFS e gera
 `audio/batepapo/NNN_slug.mp3` (mono, 44,1 kHz) e o `NNN_slug_timestamps.json`, com `narrador/alinhar.py` (Whisper).
 - A última linha do alinhamento diz quantas palavras do roteiro o Whisper ouviu ("N casadas … (76%)"). É a
-  conferência de que nenhuma parte veio errada, trocada ou cortada. O normal destas histórias é 74% a 79% (o texto é
-  coloquial e o Whisper troca palavras); abaixo de ~65%, ouça as partes antes de seguir. Não use o `alinhar.py` numa
-  parte solta: com o texto quase inteiro servindo de dica, o Whisper devolve poucas palavras e a conta engana.
+  conferência de que nenhuma parte veio errada, trocada ou cortada. O normal das histórias de duas ou três partes é
+  74% a 79% (o texto é coloquial e o Whisper troca palavras); história de uma parte só sai mais baixo (a 156 deu 62%).
+  Bem abaixo disso, tire a dúvida com `sh ouvir.sh NNN_K`, que mostra o texto esperado e o que o Whisper ouve na parte.
+- Não use o `alinhar.py` numa parte solta para conferir: com o áudio certo da 152_3 ele casou só 11%.
 - O Whisper é lento com a máquina ocupada (vários minutos por história). Rode em segundo plano, uma história por vez.
 - `JA_MONTADA` / `EM_MONTAGEM`: a história já tem mp3 final, feito ou sendo feito por outra sessão. O script não mexe;
   `sh montar.sh NNN --refazer` só se a pessoa pedir ou se o mp3 ficou sem `_timestamps.json` e ninguém mais está
